@@ -1,0 +1,4 @@
+version: 0.8.0
+url: http://10.0.2.2:8017/kernel-0.8.0.elf
+size: 188984
+sha256: 078dc5126235c2ddae954e0480e8f901892d99e2fea4bd8b27ee3c2509b45411
