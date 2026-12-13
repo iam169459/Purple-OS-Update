@@ -1,0 +1,2 @@
+hello  - says hello from ring 3
+primes - finds 95 primes
