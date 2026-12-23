@@ -1,4 +1,4 @@
-version: 0.8.0
-url: http://10.0.2.2:8017/kernel-0.8.0.elf
-size: 188984
-sha256: 078dc5126235c2ddae954e0480e8f901892d99e2fea4bd8b27ee3c2509b45411
+version: 0.9.0
+url: http://raw.githack.com/iam169459/Purple-OS-Update/main/kernel-0.9.0.elf
+size: 313048
+sha256: 850331bbebc300e00109bd7a266f3dea0066a0949460bb611569165fa9a3af6c

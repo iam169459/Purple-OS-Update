@@ -8,14 +8,17 @@ the update manifest, the next kernel, and the app store catalog.
 
 ```
 manifest.txt            version:/url:/size:/sha256: for the latest kernel
-kernel-0.8.0.elf        the update payload (kernel ELF, sha256-verified)
+manifest-test.txt       same payload, bumped version for OTA testing
+kernel-0.9.0.elf        the current update payload (kernel ELF, sha256-verified)
+kernel-0.8.0.elf        previous payload, kept for rollback/testing
 apps/catalog.txt        app store listing (one line per app)
 apps/hello.elf          installable apps
 apps/primes.elf
 ```
 
-The repo root is the mirror docroot: the manifest URL points at
-`kernel-0.8.0.elf` here, and the app store joins the manifest's
+The repo root is the mirror docroot: the shipped `manifest.txt` points
+at `kernel-0.9.0.elf` via `raw.githack.com` (which serves this repo's
+`main` branch over plain HTTP), and the app store joins the manifest's
 directory with `/apps/...`.
 
 ## How the OS consumes this
@@ -38,8 +41,9 @@ python3 scripts/mirror.py 8017 Purple-OS-Update
 (`scripts/mirror.py` ships with Purple OS and supports the HTTP Range
 requests the downloader uses.)
 
-- **Under QEMU** (user-mode networking): the host is `10.0.2.2`, and the
-  shipped `manifest.txt` already points there. Inside Purple OS:
+- **Under QEMU** (user-mode networking): the host is `10.0.2.2`. The
+  shipped `manifest.txt` points at `raw.githack.com` (needs internet);
+  to update from a local mirror instead, override the source first:
 
   ```
   update source http://10.0.2.2:8017/manifest.txt
